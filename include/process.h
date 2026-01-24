@@ -1,3 +1,20 @@
+/*
+ * =============================================================================
+ * PROCESS.H - Process Control Block (PCB) Structure
+ * =============================================================================
+ * 
+ * This header defines the Process structure that represents a process in the
+ * Mini OS Simulator. Each process contains:
+ *   - Identification: PID
+ *   - Timing: Arrival time, burst time, completion time
+ *   - Scheduling: Priority value, remaining time (for Round Robin)
+ *   - Resources: Resource requirement vector (for Banker's Algorithm)
+ *   - Statistics: Waiting time, turnaround time
+ * 
+ * Part of: PART A - Process & Scheduler Module (40%)
+ * =============================================================================
+ */
+
 #ifndef PROCESS_H
 #define PROCESS_H
 

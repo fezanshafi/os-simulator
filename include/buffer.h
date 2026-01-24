@@ -1,3 +1,36 @@
+/*
+ * =============================================================================
+ * BUFFER.H - Bounded Buffer with Semaphore Synchronization
+ * =============================================================================
+ * 
+ * This header implements a thread-safe bounded buffer for the Producer-Consumer
+ * pattern. Key synchronization mechanisms:
+ * 
+ * SEMAPHORES (No Busy Waiting):
+ *   - empty_slots: Counts available buffer spaces (initialized to MAX_SIZE)
+ *   - full_slots:  Counts items in buffer (initialized to 0)
+ * 
+ * MUTEX:
+ *   - mtx: Ensures mutual exclusion when modifying the buffer
+ * 
+ * PRODUCER SEQUENCE:
+ *   1. empty_slots.acquire()  - Wait for empty slot
+ *   2. mtx.lock()             - Enter critical section
+ *   3. buffer.push(item)      - Insert item
+ *   4. mtx.unlock()           - Exit critical section
+ *   5. full_slots.release()   - Signal item available
+ * 
+ * CONSUMER SEQUENCE:
+ *   1. full_slots.acquire()   - Wait for item
+ *   2. mtx.lock()             - Enter critical section
+ *   3. item = buffer.pop()    - Remove item
+ *   4. mtx.unlock()           - Exit critical section
+ *   5. empty_slots.release()  - Signal slot freed
+ * 
+ * Part of: PART B - Producer-Consumer Module (30%)
+ * =============================================================================
+ */
+
 #ifndef BUFFER_H
 #define BUFFER_H
 

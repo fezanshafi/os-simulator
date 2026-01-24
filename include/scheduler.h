@@ -1,3 +1,25 @@
+/*
+ * =============================================================================
+ * SCHEDULER.H - Base Scheduler Class with Gantt Chart Display
+ * =============================================================================
+ * 
+ * This header defines the base Scheduler class that provides:
+ *   - Gantt Chart: Text-based visualization of process execution timeline
+ *   - Statistics: Waiting time, turnaround time, and averages
+ * 
+ * SCHEDULING SELECTION RULE (as per CCP requirements):
+ *   - <= 5 ready processes: Priority Scheduling (Non-preemptive)
+ *   - > 5 ready processes:  Round Robin (Preemptive, Time Quantum = 2)
+ * 
+ * STATISTICS CALCULATED:
+ *   - Waiting Time = Turnaround Time - Burst Time
+ *   - Turnaround Time = Completion Time - Arrival Time
+ *   - Average Waiting Time = Sum(Waiting Times) / Number of Processes
+ * 
+ * Part of: PART A - Process & Scheduler Module (40%)
+ * =============================================================================
+ */
+
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 

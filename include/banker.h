@@ -1,3 +1,34 @@
+/*
+ * =============================================================================
+ * BANKER.H - Banker's Algorithm for Deadlock Prevention
+ * =============================================================================
+ * 
+ * This header implements the Banker's Algorithm to ensure the system never
+ * enters an unsafe state. It prevents deadlock by checking resource allocation
+ * safety before granting requests.
+ * 
+ * DATA STRUCTURES:
+ *   - Available[m]:      Free instances of each resource type
+ *   - Maximum[n][m]:     Maximum demand of each process
+ *   - Allocation[n][m]:  Currently allocated to each process
+ *   - Need[n][m]:        Remaining needs (Maximum - Allocation)
+ * 
+ * SAFETY ALGORITHM:
+ *   1. Initialize Work = Available, Finish[i] = false
+ *   2. Find process i where Finish[i] == false AND Need[i] <= Work
+ *   3. If found: Work = Work + Allocation[i], Finish[i] = true, goto 2
+ *   4. If all Finish[i] == true: SAFE, else: UNSAFE
+ * 
+ * RESOURCE REQUEST ALGORITHM:
+ *   1. Check Request <= Need (not exceeding maximum claim)
+ *   2. Check Request <= Available (resources are free)
+ *   3. Pretend to allocate and run Safety Algorithm
+ *   4. If safe: grant; else: rollback and block process
+ * 
+ * Part of: PART C - Resource Management & Deadlock Prevention (30%)
+ * =============================================================================
+ */
+
 #ifndef BANKER_H
 #define BANKER_H
 
